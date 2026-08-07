@@ -1,100 +1,139 @@
-import { useEffect, useState } from "react";
-import axios from "axios";
+import { useState } from "react";
+import { useParams, useLocation } from "react-router-dom";
+import API from "../api/axios";
 
-function MyAppointments() {
-  const [appointments, setAppointments] = useState([]);
-  const [loading, setLoading] = useState(true);
+function AppointmentForm() {
+  const { id } = useParams();
+  const location = useLocation();
+  const doctorName = location.state?.doctorName || "Dr. John Smith";
 
-  useEffect(() => {
-    fetchAppointments();
-  }, []);
+  const [formData, setFormData] = useState({
+    patientName: "",
+    age: "",
+    gender: "",
+    phone: "",
+    date: "",
+    time: "",
+    symptoms: "",
+  });
 
-  const fetchAppointments = async () => {
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
     try {
-      const res = await axios.get("http://localhost:5000/api/appointments");
-      setAppointments(res.data);
-    } catch (error) {
-      console.log(error);
-      alert("Failed to load appointments");
-    } finally {
-      setLoading(false);
+      const res = await API.post("/api/appointments", {
+        patientName: formData.patientName,
+        patientPhone: formData.phone,
+        appointmentDate: formData.date,
+        appointmentTime: formData.time,
+        reason: formData.symptoms,
+        doctorName: doctorName,
+      });
+
+      alert("Appointment Booked Successfully!");
+      console.log(res.data);
+    } catch (err) {
+      alert(err.response?.data?.message || "Booking Failed");
+      console.log(err);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <h1 className="text-4xl font-bold text-center text-teal-600 mb-8">
-        📅 My Appointments
-      </h1>
+    <div className="max-w-xl mx-auto mt-10 bg-white p-8 rounded-lg shadow">
+      <h2 className="text-3xl font-bold text-center text-teal-600 mb-6">
+        Book Appointment
+      </h2>
 
-      {loading ? (
-        <h2 className="text-center text-xl">Loading...</h2>
-      ) : appointments.length === 0 ? (
-        <div className="bg-white shadow rounded-lg p-6 text-center">
-          <h2 className="text-2xl font-semibold">No Appointments Found</h2>
-          <p className="text-gray-500 mt-2">
-            Book an appointment to see it here.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-6">
-          {appointments.map((item) => (
-            <div
-              key={item._id}
-              className="bg-white shadow-lg rounded-xl p-6 border-l-8 border-teal-500"
-            >
-              <h2 className="text-2xl font-bold text-teal-700 mb-3">
-                👨‍⚕️ {item.doctorName}
-              </h2>
+      <form onSubmit={handleSubmit} className="space-y-4">
 
-              <p className="mb-2">
-                <strong>Patient :</strong> {item.patientName}
-              </p>
+        <input
+          type="text"
+          name="patientName"
+          placeholder="Patient Name"
+          value={formData.patientName}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        />
 
-              <p className="mb-2">
-                <strong>Email :</strong> {item.patientEmail}
-              </p>
+        <input
+          type="number"
+          name="age"
+          placeholder="Age"
+          value={formData.age}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        />
 
-              <p className="mb-2">
-                <strong>Phone :</strong> {item.patientPhone}
-              </p>
+        <select
+          name="gender"
+          value={formData.gender}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        >
+          <option value="">Select Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
 
-              <p className="mb-2">
-                <strong>Date :</strong> {item.appointmentDate}
-              </p>
+        <input
+          type="text"
+          name="phone"
+          placeholder="Phone Number"
+          value={formData.phone}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        />
 
-              <p className="mb-2">
-                <strong>Time :</strong> {item.appointmentTime}
-              </p>
+        <input
+          type="date"
+          name="date"
+          value={formData.date}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        />
 
-              <p className="mb-2">
-                <strong>Reason :</strong> {item.reason}
-              </p>
+        <input
+          type="time"
+          name="time"
+          value={formData.time}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          required
+        />
 
-              <p className="mb-4">
-                <strong>Status :</strong>
-                <span
-                  className={`ml-2 px-3 py-1 rounded-full text-white ${
-                    item.status === "Pending"
-                      ? "bg-yellow-500"
-                      : item.status === "Confirmed"
-                      ? "bg-green-600"
-                      : "bg-red-600"
-                  }`}
-                >
-                  {item.status}
-                </span>
-              </p>
+        <textarea
+          name="symptoms"
+          placeholder="Symptoms"
+          value={formData.symptoms}
+          onChange={handleChange}
+          className="w-full border p-3 rounded"
+          rows="4"
+          required
+        />
 
-              <button className="bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-lg">
-                Cancel Appointment
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
+        <button
+          type="submit"
+          className="w-full bg-teal-600 text-white py-3 rounded hover:bg-teal-700"
+        >
+          Confirm Appointment
+        </button>
+
+      </form>
     </div>
   );
 }
 
-export default MyAppointments;
+export default AppointmentForm;

@@ -96,7 +96,7 @@ const DoctorDetails = () => {
           </p>
 
           <button
-            onClick={() => navigate("/appointment")}
+            onClick={() => navigate("/appointment", { state: { doctorName: doctor.name } })}
             className="mt-8 bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 rounded-lg"
           >
             Book Appointment

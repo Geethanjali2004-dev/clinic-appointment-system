@@ -10,16 +10,13 @@ function Navbar() {
           🏥 Clinic Appointment
         </h1>
 
-
         {/* Navigation Menu */}
         <ul className="flex gap-8 text-white font-medium">
-
           <li>
             <Link to="/" className="hover:text-yellow-300">
               Home
             </Link>
           </li>
-
 
           <li>
             <Link to="/doctors" className="hover:text-yellow-300">
@@ -27,22 +24,21 @@ function Navbar() {
             </Link>
           </li>
 
-
           <li>
             <Link to="/contact" className="hover:text-yellow-300">
               Contact
             </Link>
           </li>
 
-
+          <li>
+            <Link to="/admin-login" className="hover:text-yellow-300">
+              Admin
+            </Link>
+          </li>
         </ul>
-
-
 
         {/* Buttons */}
         <div className="flex gap-3">
-
-          {/* Register Button */}
           <Link
             to="/register"
             className="bg-white text-teal-600 px-5 py-2 rounded-lg font-semibold hover:bg-gray-200"
@@ -50,17 +46,13 @@ function Navbar() {
             Register
           </Link>
 
-
-          {/* Login Button */}
           <Link
             to="/login"
             className="bg-white text-teal-600 px-5 py-2 rounded-lg font-semibold hover:bg-gray-200"
           >
             Login
           </Link>
-
         </div>
-
 
       </div>
     </nav>

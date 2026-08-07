@@ -13,12 +13,16 @@ import Dashboard from "./pages/Dashboard";
 import DoctorDetails from "./pages/DoctorDetails";
 import MyAppointments from "./pages/MyAppointments";
 import Profile from "./pages/Profile";
+import AdminDashboard from "./pages/AdminDashboard";
+import AdminLogin from "./pages/AdminLogin";
 
 function App() {
   return (
     <>
+      {/* Navbar */}
       <Navbar />
 
+      {/* Routes */}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/doctors" element={<Doctors />} />
@@ -30,8 +34,13 @@ function App() {
         <Route path="/doctor/:id" element={<DoctorDetails />} />
         <Route path="/my-appointments" element={<MyAppointments />} />
         <Route path="/profile" element={<Profile />} />
+
+        {/* Admin */}
+        <Route path="/admin-login" element={<AdminLogin />} />
+        <Route path="/admin" element={<AdminDashboard />} />
       </Routes>
 
+      {/* Footer */}
       <Footer />
     </>
   );
